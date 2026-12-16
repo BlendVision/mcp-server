@@ -79,13 +79,14 @@ The server searches a compiled index, not the live API, and the repo ships two:
 | Index                     | Built from                              | Operations            |
 | ------------------------- | --------------------------------------- | --------------------- |
 | `data/api-index.json`     | the public (`BV_EXTERNAL`) spec         | 324, reads and writes |
-| `data/api-index-cxm.json` | `scripts/cxm-storefront-reads.txt`      | 36, three of them writes |
+| `data/api-index-cxm.json` | `scripts/cxm-storefront-reads.txt`      | 42, three of them writes |
 
 Both load by default. The CXM one is a curated list because CXM is not part of
 the published contract — all 342 of its storefront operations are
 `BV_INTERNAL`, so the endpoints an agent may reach are named one by one in
 `scripts/cxm-storefront-reads.txt` (courses, content, spaces, assigned
-learning, and the asker's own learning record) rather than compiled wholesale.
+learning, the asker's own learning record, and -- for the organization's admins --
+other people's) rather than compiled wholesale.
 One entry is not CXM's at all: the org-unit listing, which is `BV_INTERNAL` too
 and so in neither index by default, and without which a task can only be
 assigned by naming every person in a department one by one.
