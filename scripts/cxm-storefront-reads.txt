@@ -214,6 +214,32 @@ GET /bv/org/v1/organizations/org-units
 # declared action rather than by the method, so it is not gated as a write.
 POST /cxm/storefront/v1alpha1/tasks/assignees:previewOrgUnits
 
+# --- Other people's learning, for the organization's admins ---
+# The asker's own record is my-activities; these read somebody else's, or
+# everybody's. Gated like the analytics overview (Owner and Admin) -- anyone
+# else gets PERMISSION_DENIED, which an answer has to take as "not yours to
+# see", not as an outage.
+#
+# One employee's learning (product-development#1572, the employee learning
+# profile): the employee list with each person's courses started and passed in
+# a period, one employee's overview, and their courses with status. PERMISSION_
+# DENIED also where the organization has Learning Performance switched off.
+# The list is a POST that reads (ACTION_READ). Courses only: a video or article
+# watched outside any course is in none of them.
+POST /cxm/storefront/v1alpha1/analytics/employee-learning-summaries:list
+GET /cxm/storefront/v1alpha1/analytics/employees/{account_id}/learning-overview
+GET /cxm/storefront/v1alpha1/analytics/employees/{account_id}/training-records
+# 「有多少人看過 X」: who watched one content -- it has been in their Continue
+# Watching row, finished included -- with how many finished it and hold its
+# certificate. Before this, nothing reachable listed who opened a course, only
+# who finished one (completed-users above).
+GET /cxm/storefront/v1alpha1/analytics/contents/{content_id}/viewers
+# 「這個月誰完成最多課程」「今年誰拿最多證書」: people ranked by courses
+# completed, and by certificates issued, in a time range. Unlike
+# programs/top-completed above, these rank people, not courses.
+GET /cxm/storefront/v1alpha1/analytics/learners/top-completed
+GET /cxm/storefront/v1alpha1/analytics/learners/top-certified
+
 # --- Semantic search over the same content ---
 # The only way to answer "the newest courses" -- the programs listing has no
 # sort parameter, while this takes sort=SEARCH_SORT_TYPE_UPDATED_AT_DESC and a
