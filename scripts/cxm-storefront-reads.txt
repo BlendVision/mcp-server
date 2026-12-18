@@ -61,6 +61,11 @@ GET /cxm/storefront/v1alpha1/contents
 POST /cxm/storefront/v1alpha1/contents:batch-get
 POST /cxm/storefront/v1alpha1/contents:aggregate
 GET /cxm/storefront/v1alpha1/licensed-contents
+# What a video or audio TEACHES -- its auto-tagging clips and AI key points. A course row says only a
+# unit's title and length, so without these agent-server writes a course's highlights and description
+# (重點摘要, 關於) from titles, or refuses to. Read-only (ACTION_READ), per content, BV_INTERNAL.
+GET /cxm/storefront/v1alpha1/vods/{id}/analysis:fetch
+GET /cxm/storefront/v1alpha1/aods/{id}/analysis:fetch
 
 # --- Spaces (where content is organised) ---
 GET /cxm/storefront/v1alpha1/spaces
