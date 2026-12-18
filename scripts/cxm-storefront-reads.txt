@@ -7,8 +7,8 @@
 # the reviewed subset an agent may reach -- reads only, and only the ones a
 # question about courses, content, spaces or assigned learning actually needs.
 #
-# Reads, plus three writes -- creating a program, creating a task and updating
-# one -- listed because an agent that cannot see an operation cannot call it,
+# Reads, plus four writes -- creating a program, creating a task, updating
+# one, and updating a program -- listed because an agent that cannot see an operation cannot call it,
 # and the AiSK router's "build me a course from these videos", "assign it to
 # Nick" and "move its end date" flows need them. Being listed is not permission: `call_api` still refuses a
 # mutating /cxm/ call unless that exact "METHOD path" appears in
@@ -30,10 +30,12 @@
 # judgement belongs: a deployment can index both and permit only
 # `POST /cxm/storefront/v1alpha1/programs`, and several should.
 #
-# Nothing else that mutates belongs here. Still deliberately absent: PUT and
-# DELETE on a program, updating or deleting a task, permission updates, and
-# every licensed-content write. Changing or deleting something somebody else
-# made is a different question from making one.
+# Nothing else that mutates belongs here. Still deliberately absent: DELETE on
+# a program, deleting or terminating a task, permission updates, and every
+# licensed-content write. Deleting something is a different question from
+# making or changing it: nothing a person can press undoes it. The two updates
+# below (a task, a course) are both full replaces, and are listed only because
+# agent-server builds their bodies in code from what it read.
 #
 # Paths are matched exactly as "METHOD path", so the POST that creates a
 # program is not pulled in by the GET that lists them.
@@ -182,6 +184,23 @@ POST /cxm/storefront/v1alpha1/tasks
 # propose_task_update does that in code and refuses the task kinds it cannot
 # round-trip safely (objective, IDP-created, suspended, manually ended).
 PUT /cxm/storefront/v1alpha1/tasks/{task.id}
+
+# --- The fourth write: changing a course that exists ---
+# A full replace, whatever the proto says ("differential updates"): orbit
+# rewrites the units, related courses, labels, clips, highlights, about,
+# author, certificate, level and quiz limits from the body, and clears what is
+# left out. A body without `arrangement` is refused rather than emptying the
+# course, but nothing else is guarded. agent-server's propose_program_update
+# reads the course, changes only what was asked and sends the rest back as it
+# read it (never `permission`, which this call ignores), and refuses licensed
+# courses, which the buyer cannot change. Like the others it is permitted per
+# deployment through BLENDVISION_CXM_WRITES.
+PUT /cxm/storefront/v1alpha1/programs/{id}
+# The names a course's settings are chosen by -- the certificate's design and
+# issuer, and the library category -- read so a change can be asked for by name.
+GET /cxm/storefront/v1alpha1/cert-templates
+GET /cxm/storefront/v1alpha1/cert-issuers
+GET /cxm/storefront/v1alpha1/library-category-options
 
 # --- Assigning to a unit instead of to everyone in it ---
 # CreateTask takes `assignee_org_units` -- one uuid per unit, expanded by the
