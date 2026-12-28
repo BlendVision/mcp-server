@@ -66,6 +66,12 @@ GET /cxm/storefront/v1alpha1/licensed-contents
 # (重點摘要, 關於) from titles, or refuses to. Read-only (ACTION_READ), per content, BV_INTERNAL.
 GET /cxm/storefront/v1alpha1/vods/{id}/analysis:fetch
 GET /cxm/storefront/v1alpha1/aods/{id}/analysis:fetch
+# What an article says: its own text, for the same questions -- it has no clips and no key points. Read-only
+# (ACTION_READ), as the asker sees it (agent-server#28).
+GET /cxm/storefront/v1alpha1/articles/{id}
+# The description on a video's or an audio's page, for one with no clips, key points or transcript.
+GET /cxm/storefront/v1alpha1/vods/{id}/pages
+GET /cxm/storefront/v1alpha1/aods/{id}/pages
 
 # --- Spaces (where content is organised) ---
 GET /cxm/storefront/v1alpha1/spaces
