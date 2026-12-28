@@ -227,6 +227,12 @@ GET /cxm/storefront/v1alpha1/library-category-options
 # `parent_id` is ignored.
 GET /bv/org/v1/organizations/org-units
 
+# Who is in a unit. "How many tasks does each department have?" needs every
+# person's department, and nothing above says it: the listing carries head
+# counts, not people. With `include_descendants` one read of a top unit covers
+# everything under it.
+GET /bv/org/v1/organizations/org-units/{id}/members
+
 # Answers "how many people would these units assign?" BEFORE the task is saved,
 # and the org chart cannot answer it: its two head-count fields both exclude
 # MATRIX assignments and neither counts unit heads, while assignment includes
